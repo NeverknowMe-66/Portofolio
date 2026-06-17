@@ -70,7 +70,16 @@ nav { position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 4rem;displa
 .hero-glow { position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(124,106,245,0.25) 0%,transparent 70%);top:-150px;right:-100px;pointer-events:none;filter:blur(60px);animation:glowPulse 7s ease-in-out infinite;will-change:transform; }
 .hero-glow2 { position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(200,245,66,0.15) 0%,transparent 70%);bottom:-50px;left:5%;pointer-events:none;filter:blur(80px);animation:glowPulse 9s ease-in-out infinite reverse;will-change:transform; }
 
-.hero-scene { position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,15,.3) 0%,rgba(10,10,15,.8) 50%,rgba(10,10,15,.9) 100%),url('https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1920&auto=format&fit=crop') center center/cover no-repeat;z-index:-4;transform:scale(1.12);animation:sceneZoom 20s ease-in-out infinite; }
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(124,106,245,0.35), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(200,245,66,0.20), transparent 40%),
+    linear-gradient(135deg, #0a0a0f 0%, #111118 50%, #1a1a24 100%);
+  z-index: -4;
+  overflow: hidden;
+}
 @keyframes sceneZoom { 0%,100%{transform:scale(1.12);}50%{transform:scale(1.16);} }
 
 .hero-vignette { position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at center,transparent 30%,rgba(0,0,0,.6) 80%,rgba(0,0,0,.95) 100%);pointer-events:none;z-index:-2; }
@@ -79,6 +88,15 @@ nav { position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 4rem;displa
 @keyframes particleFloat { from{transform:translateY(0) translateX(0);}to{transform:translateY(-150px) translateX(10px);} }
 @keyframes lensMove { 0%,100%{transform:translate(0,0);}50%{transform:translate(-40px,30px);} }
 @keyframes glowPulse { 0%,100%{opacity:0.7;transform:scale(1)}50%{opacity:1;transform:scale(1.15)} }
+
+/* ─── CANVAS BACKGROUND ─── */
+.hero-canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -3;
+}
 
 /* ─── HERO LAYOUT WITH PHOTO ─── */
 .hero-content-row {
@@ -310,7 +328,35 @@ section { padding:7rem 4rem;position:relative; }
 #about { background:var(--bg2); }
 .about-grid { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem; }
 .about-text p { font-size:1.05rem;color:rgba(240,239,232,0.8);line-height:1.9;margin-bottom:1.5rem; }
-.about-text p strong { color:var(--text);font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+.about-text p strong { 
+  color: var(--accent);
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  padding-bottom: 3px;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { 
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  50% { 
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { 
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  50% { 
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+  }
+}
+
 .about-stats { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem; }
 .about-stat { padding:1.75rem;border:1px solid var(--border);border-radius:0.75rem;background:rgba(30,30,42,0.6);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);backdrop-filter:blur(10px);cursor:pointer;position:relative;overflow:hidden; }
 .about-stat::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(200,245,66,0.1));opacity:0;transition:opacity 0.3s; }
@@ -467,6 +513,7 @@ footer { padding:3rem 4rem;border-top:1px solid var(--border);display:flex;justi
   .toast { bottom:1rem;right:1rem;max-width:calc(100vw - 2rem); }
 }
 </style>
+ <script src="hero-canvas-bg.js"></script>
 </head>
 <body>
 <div id="cursor"></div>
@@ -626,6 +673,10 @@ footer { padding:3rem 4rem;border-top:1px solid var(--border);display:flex;justi
       <div class="project-visual"><div class="project-visual-inner"><span class="proj-icon-large">⚙️</span></div><div class="project-accent-bar bar-green"></div></div>
       <div class="project-info"><div class="project-type">Backend · OSS</div><h3 class="project-name">Open REST API</h3><p class="project-desc">Public API with rate limiting, auth, OpenAPI docs and auto-generated SDK. Used by 50+ developers.</p><div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">FastAPI</span><span class="project-tag">Docker</span></div><a href="#" class="project-link">GitHub</a></div>
     </div>
+    <div class="project-card reveal reveal-delay-4">
+  <div class="project-visual"><div class="project-visual-inner"><span class="proj-icon-large">💰</span></div><div class="project-accent-bar bar-purple"></div></div>
+  <div class="project-info"><div class="project-type">Mobile · USSD</div><h3 class="project-name">Smart Ibimina</h3><p class="project-desc">USSD-based savings group management for Rwandan informal savings circles (Ibimina). Features contribution enforcement, cycle-end reminders, SMS delivery, and role-based access control.</p><div class="project-tags"><span class="project-tag">Spring Boot</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Africa's Talking</span><span class="project-tag">React</span><span class="project-tag">USSD</span></div><a href="#" class="project-link">View Project</a></div>
+</div>
   </div>
 </section>
 
@@ -795,6 +846,168 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollToTop();
   trackEvent('pageview', { page: location.pathname, referrer: document.referrer });
 });
+</script>
+<script>
+  // Hero Canvas Background Animation
+// Drop this into your HTML as: <script src="hero-canvas-bg.js"></script>
+// Then add: <canvas id="heroCanvas" class="hero-canvas-bg"></canvas> before your hero section
+//
+// CSS to add to your stylesheet:
+/*
+.hero-canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -3;
+}
+*/
+
+class HeroCanvasBackground {
+  constructor() {
+    this.canvas = document.getElementById('heroCanvas');
+    if (!this.canvas) return;
+    
+    this.ctx = this.canvas.getContext('2d');
+    this.particles = [];
+    this.time = 0;
+    this.connections = [];
+    
+    // Colors matching your portfolio
+    this.colors = {
+      accent: '#c8f542',      // green
+      accent2: '#7c6af5',     // purple
+      accent3: '#f5a742',     // orange
+      bg: '#0a0a0f'
+    };
+    
+    this.settings = {
+      particleCount: 60,
+      connectionDistance: 150,
+      speed: 0.5,
+      particleSize: 2,
+      lineOpacity: 0.3
+    };
+    
+    this.resize();
+    this.init();
+    window.addEventListener('resize', () => this.resize());
+    this.animate();
+  }
+  
+  resize() {
+    const hero = document.getElementById('hero');
+    if (hero) {
+      this.canvas.width = window.innerWidth;
+      this.canvas.height = hero.offsetHeight;
+    } else {
+      this.canvas.width = window.innerWidth;
+      this.canvas.height = window.innerHeight;
+    }
+  }
+  
+  init() {
+    this.particles = [];
+    for (let i = 0; i < this.settings.particleCount; i++) {
+      this.particles.push({
+        x: Math.random() * this.canvas.width,
+        y: Math.random() * this.canvas.height,
+        vx: (Math.random() - 0.5) * this.settings.speed,
+        vy: (Math.random() - 0.5) * this.settings.speed,
+        size: Math.random() * this.settings.particleSize + 1,
+        hue: Math.random() // 0 = accent, 0.33 = accent2, 0.66 = accent3
+      });
+    }
+  }
+  
+  update() {
+    this.time += 0.016; // ~60fps
+    
+    for (let particle of this.particles) {
+      // Movement with gentle oscillation
+      particle.x += particle.vx + Math.sin(this.time * 0.5 + particle.y * 0.01) * 0.2;
+      particle.y += particle.vy + Math.cos(this.time * 0.5 + particle.x * 0.01) * 0.2;
+      
+      // Wrap around edges
+      if (particle.x > this.canvas.width) particle.x = 0;
+      if (particle.x < 0) particle.x = this.canvas.width;
+      if (particle.y > this.canvas.height) particle.y = 0;
+      if (particle.y < 0) particle.y = this.canvas.height;
+    }
+  }
+  
+  getColorByHue(hue) {
+    if (hue < 0.33) return this.colors.accent;
+    if (hue < 0.66) return this.colors.accent2;
+    return this.colors.accent3;
+  }
+  
+  draw() {
+    // Clear with semi-transparent background for motion blur effect
+    this.ctx.fillStyle = 'rgba(10, 10, 15, 0.1)';
+    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    
+    // Draw connections between nearby particles
+    for (let i = 0; i < this.particles.length; i++) {
+      for (let j = i + 1; j < this.particles.length; j++) {
+        const dx = this.particles[i].x - this.particles[j].x;
+        const dy = this.particles[i].y - this.particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        if (dist < this.settings.connectionDistance) {
+          const opacity = (1 - dist / this.settings.connectionDistance) * this.settings.lineOpacity;
+          const color = this.getColorByHue(this.particles[i].hue);
+          
+          this.ctx.strokeStyle = color.replace(')', `, ${opacity})`).replace('rgb', 'rgba');
+          this.ctx.lineWidth = 1;
+          this.ctx.beginPath();
+          this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
+          this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
+          this.ctx.stroke();
+        }
+      }
+    }
+    
+    // Draw particles
+    for (let particle of this.particles) {
+      const color = this.getColorByHue(particle.hue);
+      
+      // Glow effect
+      const gradient = this.ctx.createRadialGradient(
+        particle.x, particle.y, 0,
+        particle.x, particle.y, particle.size * 3
+      );
+      gradient.addColorStop(0, color.replace(')', ', 0.8)').replace('rgb', 'rgba'));
+      gradient.addColorStop(1, color.replace(')', ', 0)').replace('rgb', 'rgba'));
+      
+      this.ctx.fillStyle = gradient;
+      this.ctx.beginPath();
+      this.ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
+      this.ctx.fill();
+      
+      // Core particle
+      this.ctx.fillStyle = color;
+      this.ctx.beginPath();
+      this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      this.ctx.fill();
+    }
+  }
+  
+  animate = () => {
+    this.update();
+    this.draw();
+    requestAnimationFrame(this.animate);
+  }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    new HeroCanvasBackground();
+  });
+} else {
+  new HeroCanvasBackground();
+}
 </script>
 </body>
 </html>
